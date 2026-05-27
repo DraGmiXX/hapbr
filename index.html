@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>С Днем Рождения, Папа!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="splash">
+    <div class="splash-emoji">🎂</div>
+    <div class="splash-title">С днем рождения!!!</div>
+    <button class="splash-btn" onclick="openMain()">Пожелания 💌</button>
+  </div>
+
+  <div class="fly-container" id="flyContainer"></div>
+
+  <div id="main">
+
+    <div class="hero">
+      <div class="hero-big">С днем рождения!</div>
+      <div class="hero-sub">С днем рождения, пап) 👔</div>
+    </div>
+
+    <div class="tasks-title">За каждое выполненное задание - пожелание)) 🎁</div>
+
+    <!-- Задание 1 -->
+    <div class="task-card" id="task1-card">
+      <div class="task-header">
+        <div class="task-icon">🔤</div>
+        <div class="task-label">Собери слово ПАПА</div>
+        <div class="task-check">✅</div>
+      </div>
+      <div class="task-desc">Нажимай на буквы, чтобы получилось слово ПАПА</div>
+      <div class="order-hint" id="word-hint">Слово: П → А → П → А</div>
+      <div class="order-progress" id="word-progress">0 / 4</div>
+      <div class="order-buttons">
+        <button class="order-btn" id="wbtn-a" onclick="wordClick('A')">А</button>
+        <button class="order-btn" id="wbtn-p" onclick="wordClick('P')">П</button>
+      </div>
+    </div>
+
+    <!-- Задание 2 -->
+    <div class="task-card locked" id="task2-card">
+      <div class="task-header">
+        <div class="task-icon">🔍</div>
+        <div class="task-label">Найди золотую медаль</div>
+        <div class="task-check">✅</div>
+      </div>
+      <div class="task-desc">Посмотри справа снизу</div>
+      <button class="task-btn" id="task2-btn" disabled>Ищи</button>
+    </div>
+
+    <!-- Задание 3 -->
+    <div class="task-card locked" id="task3-card">
+      <div class="task-header">
+        <div class="task-icon">🔢</div>
+        <div class="task-label">Нажми кнопки в нужном порядке</div>
+        <div class="task-check">✅</div>
+      </div>
+      <div class="task-desc">Нажми на кнопки в правильном порядке чисел: 1 → 2 → 3</div>
+      <div class="order-hint" id="order-hint">Порядок: 1 → 2 → 3</div>
+      <div class="order-progress" id="order-progress">0 / 3</div>
+      <div class="order-buttons">
+        <button class="order-btn" id="obtn-2" onclick="orderClick('2')" disabled>2</button>
+        <button class="order-btn" id="obtn-1" onclick="orderClick('1')" disabled>1</button>
+        <button class="order-btn" id="obtn-3" onclick="orderClick('3')" disabled>3</button>
+      </div>
+    </div>
+
+    <!-- Обновленное Задание 4 -->
+    <div class="task-card locked" id="task4-card">
+      <div class="task-header">
+        <div class="task-icon">✍️</div>
+        <div class="task-label">Секретное послание</div>
+        <div class="task-check">✅</div>
+      </div>
+      <div class="task-desc">Повтори буквы одну за другой, чтобы узнать главное слово!</div>
+      
+      <div class="input-game-container">
+        <div class="target-letter-box">
+          <span>Нужно ввести:</span>
+          <strong id="target-letter">С</strong>
+        </div>
+        <div class="input-row">
+          <input type="text" id="letter-input" maxlength="1" placeholder="?" disabled autocomplete="off" />
+          <button id="letter-submit-btn" onclick="submitLetterClick()" disabled>Ок</button>
+        </div>
+        <div class="collected-text-box">
+          <span>Что получается:</span>
+          <div id="collected-text">_ _ _ _ _ _ _ _</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задание 5 -->
+    <div class="task-card locked" id="task5-card">
+      <div class="task-header">
+        <div class="task-icon">✨</div>
+        <div class="task-label">Нажми «Дальше»</div>
+        <div class="task-check">✅</div>
+      </div>
+      <div class="task-desc">Последний шаг просто нажми кнопку!</div>
+      <button class="task-btn" id="task5-btn" disabled onclick="task5Click()">Дальше</button>
+    </div>
+
+    <div class="final-card" id="final-card">
+      <h2>🎂 С Днем Рождения!</h2>
+      <p>Молодец! Ты прошел все испытания. ❤️</p>
+    </div>
+
+  </div>
+
+  <div id="wish-modal">
+    <div class="wish-sheet">
+      <div class="wish-emoji" id="wish-emoji">🌟</div>
+      <div class="wish-title" id="wish-title">Заголовок</div>
+      <div class="wish-text" id="wish-text">Текст пожелания</div>
+      <button class="wish-close" id="wish-close-btn">Дальше ✨</button>
+    </div>
+  </div>
+
+  <button id="hidden-btn" onclick="hiddenBtnClick()">🏅</button>
+
+  <script>
+    const wishes = [
+      {
+        emoji: "💙💪",
+        title: "Здоровье и сила",
+        text: "Чтоб ни ты и никто из близких не болел, также желаю крепких сил, бодрости и улыбки каждое утро!!)"
+      },
+      {
+        emoji: "☀",
+        title: "Душевное тепло",
+        text: "Пусть на душе всегда будет тепло, а все дела решались легко и просто!"
+      },
+      {
+        emoji: "🏆",
+        title: "Успех",
+        text: "Пусть всё задуманное обязательно сбудется, дела идут в гору, а удача не отворачивается ни на минуту."
+      },
+      {
+        emoji: "🍀",
+        title: "Удача и везение",
+        text: "Пусть тебе всегда и во всём везёт, а любые дела получаются легко и с первого раза!"
+      },
+      {
+        emoji: "🎂",
+        title: "С днем рождения!!!",
+        text: "Поздравляю тебя от всей души! ❤️🎉"
+      }
+    ];
+
+    let wishIndex = 0;
+    let task1Done = false;
+    let task2Done = false;
+    let task3Done = false;
+    let task4Done = false;
+    let task5Done = false;
+
+    const correctWordOrder = ['P', 'A', 'P', 'A'];
+    let wordStep = 0;
+
+    const correctOrder = ['1', '2', '3'];
+    let orderStep = 0;
+
+    const secretWord = "УДАЧА";
+    let currentLetterIdx = 0;
+    let userProgressText = Array(secretWord.length).fill("_");
+
+    function openMain() {
+      const splash = document.getElementById('splash');
+      splash.classList.add('hide');
+      setTimeout(() => {
+        splash.style.display = 'none';
+        document.getElementById('main').classList.add('visible');
+        launchFlying();
+      }, 800);
+    }
+
+    function launchFlying() {
+      const emojis = ['⭐','🎂','🎈','🎉','👑','👔','⚽','🥇','💼','💎'];
+      const container = document.getElementById('flyContainer');
+      container.innerHTML = '';
+      const positions = [15, 30, 50, 65, 80];
+      positions.forEach((top, i) => {
+        const delay = i * 180;
+
+        const left = document.createElement('div');
+        left.className = 'fly-item fly-left';
+        left.style.top = top + 'vh';
+        left.style.animationDelay = delay + 'ms';
+        left.textContent = emojis[i * 2];
+        container.appendChild(left);
+
+        const right = document.createElement('div');
+        right.className = 'fly-item fly-right';
+        right.style.top = top + 'vh';
+        right.style.animationDelay = delay + 'ms';
+        right.textContent = emojis[i * 2 + 1];
+        container.appendChild(right);
+      });
+      setTimeout(() => { container.innerHTML = ''; }, 3000);
+    }
+
+    function wordClick(letter) {
+      if (task1Done) return;
+
+      if (letter === correctWordOrder[wordStep]) {
+        wordStep++;
+        document.getElementById('word-progress').textContent = wordStep + ' / 4';
+
+        if (wordStep === 4) {
+          task1Done = true;
+          const card = document.getElementById('task1-card');
+          card.classList.add('done');
+          document.getElementById('word-hint').textContent = 'Слово собрано! 🎉';
+          document.getElementById('wbtn-a').disabled = true;
+          document.getElementById('wbtn-p').disabled = true;
+
+          showWish(wishIndex);
+          wishIndex++;
+
+          setTimeout(() => {
+            const t2 = document.getElementById('task2-card');
+            t2.classList.remove('locked');
+            document.getElementById('task2-btn').disabled = false;
+            document.getElementById('hidden-btn').style.display = 'block';
+          }, 400);
+        }
+      } else {
+        const btnA = document.getElementById('wbtn-a');
+        const btnP = document.getElementById('wbtn-p');
+        btnA.classList.add('wrong');
+        btnP.classList.add('wrong');
+        setTimeout(() => {
+          btnA.classList.remove('wrong');
+          btnP.classList.remove('wrong');
+        }, 400);
+
+        wordStep = 0;
+        document.getElementById('word-progress').textContent = '0 / 4';
+      }
+    }
+
+    function hiddenBtnClick() {
+      if (task2Done) return;
+      task2Done = true;
+      document.getElementById('hidden-btn').style.display = 'none';
+
+      const card = document.getElementById('task2-card');
+      card.classList.remove('locked');
+      card.classList.add('done');
+      const btn = document.getElementById('task2-btn');
+      btn.textContent = 'Нашел! 🎉';
+      btn.classList.add('done-btn');
+      btn.disabled = true;
+
+      showWish(wishIndex);
+      wishIndex++;
+
+      setTimeout(() => {
+        const t3 = document.getElementById('task3-card');
+        t3.classList.remove('locked');
+        document.getElementById('obtn-1').disabled = false;
+        document.getElementById('obtn-2').disabled = false;
+        document.getElementById('obtn-3').disabled = false;
+      }, 400);
+    }
+
+    function orderClick(name) {
+      if (task3Done) return;
+
+      const btn = document.getElementById('obtn-' + name);
+
+      if (name === correctOrder[orderStep]) {
+        btn.classList.add('pressed');
+        btn.disabled = true;
+        orderStep++;
+        document.getElementById('order-progress').textContent = orderStep + ' / 3';
+
+        if (orderStep === 3) {
+          task3Done = true;
+          const card = document.getElementById('task3-card');
+          card.classList.add('done');
+
+          document.getElementById('order-hint').textContent = 'Правильно! 🎉';
+
+          showWish(wishIndex);
+          wishIndex++;
+
+          setTimeout(() => {
+            const t4 = document.getElementById('task4-card');
+            t4.classList.remove('locked');
+            document.getElementById('letter-input').disabled = false;
+            document.getElementById('letter-submit-btn').disabled = false;
+            updateInputGameUI();
+          }, 400);
+        }
+      } else {
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 400);
+
+        orderStep = 0;
+        document.getElementById('order-progress').textContent = '0 / 3';
+        ['1','2','3'].forEach(n => {
+          const b = document.getElementById('obtn-' + n);
+          b.classList.remove('pressed');
+          b.disabled = false;
+        });
+      }
+    }
+
+    function updateInputGameUI() {
+      if (currentLetterIdx < secretWord.length) {
+        document.getElementById('target-letter').textContent = secretWord[currentLetterIdx];
+      }
+      document.getElementById('collected-text').textContent = userProgressText.join(" ");
+    }
+
+    function submitLetterClick() {
+      if (task4Done) return;
+
+      const inputEl = document.getElementById('letter-input');
+      const userLetter = inputEl.value.trim().toUpperCase();
+      const targetLetter = secretWord[currentLetterIdx];
+
+      if (userLetter === targetLetter) {
+        userProgressText[currentLetterIdx] = targetLetter;
+        currentLetterIdx++;
+        inputEl.value = "";
+        updateInputGameUI();
+
+        if (currentLetterIdx >= secretWord.length) {
+          task4Done = true;
+          
+          inputEl.disabled = true;
+          document.getElementById('letter-submit-btn').disabled = true;
+          document.getElementById('target-letter').textContent = "Готово! 🎁";
+          
+          const card = document.getElementById('task4-card');
+          card.classList.add('done');
+
+          showWish(wishIndex);
+          wishIndex++;
+
+          setTimeout(() => {
+            const t5 = document.getElementById('task5-card');
+            t5.classList.remove('locked');
+            document.getElementById('task5-btn').disabled = false;
+          }, 400);
+        } else {
+          inputEl.focus();
+        }
+      } else {
+        inputEl.classList.add('input-error');
+        setTimeout(() => inputEl.classList.remove('input-error'), 400);
+        inputEl.value = "";
+        inputEl.focus();
+      }
+    }
+
+    document.getElementById('letter-input').addEventListener('keyup', function(event) {
+      if (event.key === 'Enter') {
+        submitLetterClick();
+      }
+    });
+
+    function showWish(index) {
+      if (index >= wishes.length) return;
+      const w = wishes[index];
+      document.getElementById('wish-emoji').textContent = w.emoji;
+      document.getElementById('wish-title').textContent = w.title;
+      document.getElementById('wish-text').textContent = w.text;
+      document.getElementById('wish-modal').classList.add('open');
+    }
+
+    function task5Click() {
+      if (task5Done) return;
+      task5Done = true;
+
+      const card = document.getElementById('task5-card');
+      card.classList.add('done');
+      const btn = document.getElementById('task5-btn');
+      btn.textContent = 'Выполнено! 🎉';
+      btn.classList.add('done-btn');
+      btn.disabled = true;
+
+      showWish(wishIndex);
+      wishIndex++;
+
+      launchConfetti();
+      setTimeout(() => {
+        document.getElementById('final-card').classList.add('visible');
+      }, 600);
+    }
+
+    document.getElementById('wish-close-btn').addEventListener('click', function() {
+      document.getElementById('wish-modal').classList.remove('open');
+    });
+
+    function launchConfetti() {
+      const colors = ['#2e86de','#feca57','#ff6b6b','#1dd1a1','#10ac84','#54a0ff'];
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-20px';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * 1.2 + 's';
+        piece.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
